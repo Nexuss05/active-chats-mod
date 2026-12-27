@@ -1,0 +1,21 @@
+{
+  "name": "active-chats-mod",
+  "owner": { "name": "Nexuss05", "url": "https://github.com/Nexuss05" },
+  "metadata": {
+    "description": "Claude Code mod for the Claude desktop app: a panel with every active chat, its project and its state, yellow when a chat needs you.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "chat-attive",
+      "source": "./",
+      "description": "A panel beside the conversation that lists every active chat with its project and a 3D pixel icon, and lights up yellow the ones that finished, need an answer or failed. One click opens the chat.",
+      "version": "1.0.0",
+      "author": { "name": "Nexuss05" },
+      "homepage": "https://github.com/Nexuss05/active-chats-mod",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["mod", "panel", "sidebar", "sessions", "chats", "parallel-sessions", "status", "notifications", "desktop", "macos", "pixel-art", "aura"]
+    }
+  ]
+}

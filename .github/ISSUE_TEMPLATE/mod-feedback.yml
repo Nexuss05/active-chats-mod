@@ -1,0 +1,37 @@
+name: Mod feedback
+description: Something in the panel was wrong, missing, ugly or unhelpful.
+title: "[Feedback] <category>: <short summary>"
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please don't include private code, project names or credentials. Screenshots help a lot: hide private chat titles first.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - A chat is missing or shouldn't be there
+        - A state is wrong (yellow when it shouldn't be, or the other way round)
+        - A click doesn't open the chat
+        - The panel doesn't open or stays empty
+        - The panel looks wrong
+        - Accessibility problem
+        - Performance
+        - Install problem
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What the panel showed, and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Claude app, Claude Code and macOS version
+      placeholder: "e.g. Claude Code 2.1.358, macOS 27"
