@@ -109,8 +109,27 @@ test('news light up yellow, first; working and quiet chats do not', async ($, on
   const lit = (await ui.findAll({ type: 'Box' })).filter(
     box => box.props.backgroundColor === '#FFD23F',
   )
-  expect(lit.length).toBe(2)
+  // The two chats and the header's count.
+  expect(lit.length).toBe(3)
   await ui.unmount()
+})
+
+test('nothing is laid over the header, and both counts are written', async ($, on) => {
+  const { clock } = app(on, () => OTHERS)
+  await $.session.start(START)
+  await clock.settle()
+  for (const placement of ['dock', 'widget'] as const) {
+    const ui = await $.ui.mount({
+      ...PANE,
+      props: { ...PANE.props, placement },
+      surface: 'desktop',
+    })
+    const boxes = await ui.findAll({ type: 'Box' })
+    expect(boxes.filter(box => box.props.position === 'absolute')).toEqual([])
+    const texts = (await ui.findAll({ type: 'Text' })).map(one => one.text)
+    expect(texts.slice(0, 4)).toEqual(['1', 'AL LAVORO', '2', 'NOVITÀ'])
+    await ui.unmount()
+  }
 })
 
 test('the chat on screen is marked, never yellow and not a button', async ($, on) => {
@@ -192,8 +211,8 @@ test('two projects never share an icon, and keep theirs', async ($, on) => {
   }
 
   const before = await icons()
-  // The header's field, this chat's own icon, and one for each project.
-  expect(before.length).toBe(names.length + 2)
+  // The header's two, this chat's own icon, and one for each project.
+  expect(before.length).toBe(names.length + 3)
   expect(new Set(before).size).toBe(before.length)
 
   list = [row('new', '/p/Beacon', 'idle'), ...list]

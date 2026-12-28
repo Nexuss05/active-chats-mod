@@ -2,7 +2,15 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Board, Chat } from '../types'
-import { INK, PAPER, YELLOW, assignLooks, fieldSvg, objectSvg } from './aura'
+import {
+  INK,
+  PAPER,
+  YELLOW,
+  assignLooks,
+  newsSvg,
+  objectSvg,
+  workingSvg,
+} from './aura'
 import { chatsOf, isNews } from './chats'
 import type { SessionRow } from './chats'
 
@@ -208,47 +216,47 @@ export const register: Register = on => {
 
     const { Box, Text, Svg, Button } = $.ui.resolve(e)
 
-    const header = (
+    // Everything in the flow, nothing laid over: an absolute Box paints over its
+    // siblings here, and an Svg has no width that follows the panel's.
+    const tile = (name: string, count: number, art: string, isLit: boolean) => (
       <Box
-        position="relative"
-        overflow="hidden"
-        borderStyle="round"
-        borderColor={INK}
-        backgroundColor={INK}
-        paddingX="md"
-        paddingY="sm"
-        justifyContent="space-between"
+        width="50%"
+        flexShrink={1}
+        minWidth={0}
         alignItems="center"
+        gap="sm"
+        paddingX="sm"
+        paddingY="sm"
+        borderStyle="round"
+        borderColor={isLit ? YELLOW : INK}
+        backgroundColor={isLit ? YELLOW : INK}
       >
-        <Box position="absolute" top={0} left={0}>
-          <Svg source={fieldSvg()} alt=" " width={680} height={72} />
-        </Box>
-        <Box position="relative" flexDirection="column">
-          <Text size="caption" weight="semibold" mono color={PAPER}>
-            AL LAVORO
-          </Text>
-          <Text size="title" weight="bold" tabular color={PAPER}>
-            {String(working.length)}
-          </Text>
-        </Box>
-        <Box position="relative" flexDirection="column" alignItems="flex-end">
-          <Text
-            size="caption"
-            weight="semibold"
-            mono
-            color={news.length > 0 ? YELLOW : PAPER}
-          >
-            NOVITÀ
-          </Text>
+        <Svg source={art} alt=" " width={40} height={40} />
+        <Box flexDirection="column" flexGrow={1} flexShrink={1} minWidth={0}>
           <Text
             size="title"
             weight="bold"
             tabular
-            color={news.length > 0 ? YELLOW : PAPER}
+            color={isLit ? INK : PAPER}
           >
-            {String(news.length)}
+            {String(count)}
+          </Text>
+          <Text
+            size="caption"
+            weight="semibold"
+            mono
+            color={isLit ? INK : PAPER}
+          >
+            {name}
           </Text>
         </Box>
+      </Box>
+    )
+
+    const header = (
+      <Box gap="sm" width="100%">
+        {tile('AL LAVORO', working.length, workingSvg(working.length > 0), false)}
+        {tile('NOVITÀ', news.length, newsSvg(), news.length > 0)}
       </Box>
     )
 

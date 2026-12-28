@@ -1,4 +1,4 @@
-import { FIELD, SHAPES } from './art'
+import { SHAPES } from './art'
 
 /** Aura tokens. Yellow stands in for amber, the accent closest in hue. */
 export const INK = '#0A0A14'
@@ -60,9 +60,8 @@ const lookAt = (pick: number): { shape: string; accent: string } => ({
   accent: ACCENTS[Math.floor(pick / NAMES.length)] ?? ACCENTS[0],
 })
 
-/** A project's Aura object on an ink tile; it floats while its chat works. */
-export const objectSvg = (look: number, isMoving: boolean): string => {
-  const { shape, accent } = lookAt(look)
+/** An Aura object on an ink tile; it floats while something works. */
+const drawObject = (shape: string, accent: string, isMoving: boolean): string => {
   const art = SHAPES[shape]
   if (!art) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>`
 
@@ -97,9 +96,14 @@ export const objectSvg = (look: number, isMoving: boolean): string => {
   )
 }
 
-/** One still frame of the dithered field, for behind the header. */
-export const fieldSvg = (): string =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FIELD.w} ${FIELD.h}" shape-rendering="crispEdges">` +
-  `<rect width="${FIELD.w}" height="${FIELD.h}" fill="${FIELD.base}"/>` +
-  FIELD.tones.map(([color, path]) => `<path fill="${color}" d="${path}"/>`).join('') +
-  '</svg>'
+/** A project's own object. */
+export const objectSvg = (look: number, isMoving: boolean): string => {
+  const { shape, accent } = lookAt(look)
+
+  return drawObject(shape, accent, isMoving)
+}
+
+/** The header's two objects, in colors no project can have. */
+export const workingSvg = (isMoving: boolean): string =>
+  drawObject('ring', PAPER, isMoving)
+export const newsSvg = (): string => drawObject('bubble', YELLOW, false)

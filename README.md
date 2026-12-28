@@ -29,9 +29,9 @@ It was made for days with a dozen chats working at once on different projects. T
 <img src="assets/active-chats-demo.gif" align="right" width="300" alt="Animated demo of the Active Chats panel with made-up chats: four chats work, one finishes and turns yellow, another asks a question and turns yellow, then a click opens it and its row goes back to normal, in light and dark mode">
 
 - **A header with two numbers:**
-  - how many chats are working right now;
-  - how many have news, in yellow as soon as there is one;
-  - behind them, a still frame of Aura's dithered field.
+  - how many chats are working right now, beside a ring that floats while they do;
+  - how many have news, in a tile that turns all yellow as soon as there is one;
+  - side by side at any panel width, with nothing drawn over the words.
 - **Three groups, always in the same order:**
   - news first: waiting for you, then failed, then finished;
   - then the chats at work;
@@ -95,7 +95,7 @@ To change the words, edit `LABEL` and the section names in `hooks/register.tsx`.
 
 ## Try it without your chats
 
-<p align="center"><img src="assets/tests.png" alt="Terminal with claude plugin validate and claude plugin test: eight tests pass on made-up chats" width="100%"></p>
+<p align="center"><img src="assets/tests.png" alt="Terminal with claude plugin validate and claude plugin test: nine tests pass on made-up chats" width="100%"></p>
 
 The tests draw the panel on made-up chats with a fake clock, so nothing of yours is read or opened:
 
@@ -183,10 +183,10 @@ hooks/
   hooks.json                 names the module to load
   register.tsx               the mod: start-up, timer, /chat-attive command, panel drawing
   chats.ts                   which chats to show, their project, state and order
-  aura.ts                    Aura colors, icon assignment, SVG icons and header field
+  aura.ts                    Aura colors, icon assignment, SVG icons
   art.ts                     pixel data of the ten objects, generated from the Aura shaders
 types/index.d.ts             the values the panel keeps
-tests/panel.test.tsx         eight tests on made-up chats
+tests/panel.test.tsx         nine tests on made-up chats
 assets/                      README images
 ```
 

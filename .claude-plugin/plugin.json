@@ -1,6 +1,6 @@
 {
   "name": "chat-attive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A panel beside the conversation that lists every active chat with its project and a 3D pixel icon, and lights up yellow the ones that finished, need an answer or failed. Aura style, for the Code tab of the Claude desktop app.",
   "author": {
     "name": "Nexuss05",
